@@ -1,6 +1,17 @@
 # Build instructions for Ubuntu >= 14.04
 
-1. Make sure, you have installed the latest [Go][1] version.
+1. Make sure, you have installed the latest [Go][1] version and set the Go environment variables: 
+- $GOPATH
+- $PATH=$PATH:$GOPATH/bin
+
+If this is the first time you use go, I suggest to add them to your bash profile (```vim $HOME/.profile```). For example:
+
+    ```bash
+
+    export GOPATH=$HOME/go
+    export PATH=$PATH:$GOPATH/bin
+
+    ```
 
 2. Install apt packages:
 
