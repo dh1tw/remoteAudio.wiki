@@ -47,6 +47,8 @@
 
 5. Install the latest [Protocol buffers compiler][2] (>=3.0)
 
+    The installation & compilation of the protobuf compiler might take some time, depending on the available CPU power.
+
     ```bash
 
     $ ./ci/install-protobuf.sh
