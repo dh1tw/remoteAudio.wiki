@@ -17,7 +17,7 @@
 
     ```bash
 
-    $ sudo apt install pkg-config libsamplerate0 libsamplerate0-dev libopusfile-dev libopus-dev libportaudio2 portaudio19-dev
+    $ sudo apt-get install -y pkg-config libsamplerate0 libsamplerate0-dev libopusfile-dev libopus-dev libportaudio2 portaudio19-dev
 
     ```
 
