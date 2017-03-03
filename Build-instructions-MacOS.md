@@ -7,7 +7,7 @@
     ```bash
 
     $ brew update
-    $ brew install pig-config opus opusfile portaudio protobuf libsamplerate
+    $ brew install pkg-config opus opusfile portaudio protobuf libsamplerate
 
     ```
 
