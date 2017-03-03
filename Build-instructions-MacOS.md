@@ -1,6 +1,17 @@
 # Build instructions for MacOS Sierra
 
-1. Make sure, you have installed the latest [Go][1] version.
+1. Make sure, you have installed the latest [Go][1] version and set the Go environment variables: 
+    - $GOPATH
+    - $PATH=$PATH:$GOPATH/bin
+
+    If this is the first time you use go, you might want to add them to your bash profile (```$HOME/.profile```) so that the variables get set automatically. For example:
+
+    ```bash
+
+    export GOPATH=$HOME/go
+    export PATH=$PATH:$GOPATH/bin
+
+    ```
 
 2. Install [homebrew][2] packages:
 
