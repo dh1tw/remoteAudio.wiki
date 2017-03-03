@@ -1,3 +1,5 @@
+# Build instructions for Ubuntu >= 14.04
+
 1. Make sure, you have installed the latest [Go][1] version.
 
 2. Install apt packages:
