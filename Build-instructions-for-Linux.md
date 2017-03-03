@@ -1,10 +1,10 @@
 # Build instructions for Ubuntu >= 14.04
 
 1. Make sure, you have installed the latest [Go][1] version and set the Go environment variables: 
-- $GOPATH
-- $PATH=$PATH:$GOPATH/bin
+    - $GOPATH
+    - $PATH=$PATH:$GOPATH/bin
 
-If this is the first time you use go, I suggest to add them to your bash profile (```vim $HOME/.profile```). For example:
+    If this is the first time you use go, you might want to add them to your bash profile (```$HOME/.profile```) so that the variables get set automatically. For example:
 
     ```bash
 
