@@ -52,7 +52,7 @@ The easiest way to configure your Alsa devices is by adding the file ```.asoundr
 $ sudo vim $HOME/.asoundrc
 ```
 
-The content of this file can be pretty complex, and please be encouraged to check out the [documentation](https://www.alsa-project.org/main/index.php/Asoundrc). 
+The content of this file get pretty complex, please check out the [documentation](https://www.alsa-project.org/main/index.php/Asoundrc). 
 
 Here is a simple example from an Orange Pi where we want to map the Microham MK2's sound card as our default audio device:
 
