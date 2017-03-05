@@ -111,3 +111,61 @@ and reboot
 ```bash
 $ sudo reboot
 ```
+
+## Remove Alsa Warnings
+
+When using external USB sound cards, Alsa might throw some warnings at the startup of remoteAudio:
+
+```bash
+tobias@orangepizero:~$ ./remoteAudio server mqtt
+Using config file: /home/tobias/.remoteAudio.toml
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.front
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.rear
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.center_lfe
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround21
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround21
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround40
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround41
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround50
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround51
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround71
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.hdmi
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.hdmi
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.modem
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.modem
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.phoneline
+ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.phoneline
+```
+
+While these warnings can be safely ignored, you can also disable them by commenting out the extended PCM definitions in ```/usr/share/alsa/alsa.conf```
+
+```
+#  PCM interface
+#
+
+# redirect to load-on-demand extended pcm definitions
+pcm.cards cards.pcm
+pcm.default cards.pcm.default
+pcm.sysdefault cards.pcm.default
+# pcm.front cards.pcm.front
+# pcm.rear cards.pcm.rear
+# pcm.center_lfe cards.pcm.center_lfe
+# pcm.side cards.pcm.side
+# pcm.surround21 cards.pcm.surround21
+# pcm.surround40 cards.pcm.surround40
+# pcm.surround41 cards.pcm.surround41
+# pcm.surround50 cards.pcm.surround50
+# pcm.surround51 cards.pcm.surround51
+# pcm.surround71 cards.pcm.surround71
+# pcm.iec958 cards.pcm.iec958
+# pcm.spdif iec958
+# pcm.hdmi cards.pcm.hdmi
+pcm.dmix cards.pcm.dmix
+pcm.dsnoop cards.pcm.dsnoop
+# pcm.modem cards.pcm.modem
+# pcm.phoneline cards.pcm.phoneline
+```
