@@ -16,7 +16,7 @@ You can set the sound card's input / output buffers (latency) either through the
 $ remoteAudio client mqtt --input-device-latency 10ms --output-device-latency 10ms
 ```
 
-or sections ```[input_device]``` and ```[output_device]``` of the config file (typically located at ```$HOME/.remoteAudio.toml```)
+or in the sections ```[input_device]``` and ```[output_device]``` of the config file (typically located at ```$HOME/.remoteAudio.toml```)
 
 ```
 [input_device]
