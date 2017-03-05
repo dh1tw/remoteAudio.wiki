@@ -33,3 +33,15 @@ On Windows you could try to change the Power Settings Profile.
 ### Increase remoteAudio Process Priority
 
 Another way to reduce Input Overflows and Output Underflows is to increase the Process Priority. This weblink shows your in detail [how to change the priority of Linux Processes](https://www.nixtutor.com/linux/changing-priority-on-linux-processes/)
+
+## User can not access the sound card (Linux)
+
+When executing ```aplay -l``` no sound card is shown. However ```sudo aplay -l``` shows the audio devices.
+
+In this case, your user has to be added to the group ```audio```. 
+
+```bash
+    $ sudo adduser <username> audio
+```
+
+Then close the session and log in again.
