@@ -6,7 +6,7 @@
 
 If too many Outputunderflows or InputOverflows happen there are a few measure you can take:
 
-## Change CPU Governor profile
+### Change CPU Governor profile
 
 Modern CPUs support variable frequency rates. They scale up when CPU power is needed and scale down to reduce power consumption. Since remoteAudio is working with extreme low latencies, a sudden reduction in CPU frequency might result in Output underflows or Input overflows. 
 
@@ -30,6 +30,6 @@ Please be advised that this will result in a higher Power consumption. On embedd
 
 On Windows you could try to change the Power Settings Profile.
 
-## Increase remoteAudio Process Priority
+### Increase remoteAudio Process Priority
 
 Another way to reduce Input Overflows and Output Underflows is to increase the Process Priority. This weblink shows your in detail [how to change the priority of Linux Processes](https://www.nixtutor.com/linux/changing-priority-on-linux-processes/)
