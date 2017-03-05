@@ -6,7 +6,7 @@
 
 If too many Outputunderflows or InputOverflows happen there are a few measure you can take:
 
-### Increase Audio device latency
+### Increase Audio device buffers (latency)
 
 remoteAudio allows to specify the buffers (latency) for input and output devices (in milliseconds). Try to make the buffers  as low as possible. In case of Underflows / Overflows increase the buffer size. On Linux and MacOS 5ms are typically sufficient for build-in / external USB sound cards, even on small embedded devices. On Windows the latency might has to be set higher (25-30ms).
 
