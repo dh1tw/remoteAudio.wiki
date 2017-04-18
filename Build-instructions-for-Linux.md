@@ -17,6 +17,7 @@
 
     ```bash
 
+    $ sudo apt-get install -y autoconf automake libtool build-essential
     $ sudo apt-get install -y pkg-config libsamplerate0 libsamplerate0-dev libopusfile-dev libopus-dev libportaudio2 portaudio19-dev
 
     ```
