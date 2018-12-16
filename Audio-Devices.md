@@ -77,6 +77,8 @@ pcm.!default {
         type hw
         card 2
         device 0
+        format S16_LE # might be needed to force sound card to produce 16bit little endian samples
+        rate 48000  # might be needed to force sound card into 48kHz sampling rate
 }
 
 ctl.!default {
