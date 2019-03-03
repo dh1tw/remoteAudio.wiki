@@ -41,7 +41,7 @@ On Linux this is managed by the CPU Governor. The easiest way to change the CPU 
 On most systems this should be installed by default. You can then edit the CPU performance characteristics in
 
 ```
-    $ sudo /etc/default/cpufrequtils
+    $ sudo vim /etc/default/cpufrequtils
 ```
 
 and increase either ```MIN_SPEED``` or changing the ```GOVENOR``` profile from ```interactive``` to ```performance```. Another option might be to disable the CPU Governor completely.
