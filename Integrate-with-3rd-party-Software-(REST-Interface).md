@@ -36,12 +36,14 @@ Date: Sun, 17 Mar 2019 00:58:59 GMT
 {
     "audio_servers": {
         "FT950": {
+            "index": 2,
             "latency": 3,
             "name": "FT950",
             "rx_on": false,
             "tx_user": ""
         },
         "TS480": {
+            "index": 1,
             "latency": 28,
             "name": "TS480",
             "rx_on": false,
@@ -71,6 +73,7 @@ Content-Type: application/json; charset=UTF-8
 Date: Sun, 17 Mar 2019 01:07:56 GMT
 
 {
+    "index": 1,
     "latency": 23,
     "name": "TS480",
     "rx_on": false,
