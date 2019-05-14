@@ -53,6 +53,7 @@
     ```bash
 
     $ ./ci/install-protobuf.sh
+    $ source $HOME/protobuf/bin/protobufrc
 
     ```
 
