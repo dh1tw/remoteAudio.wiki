@@ -2,14 +2,14 @@
 
 1. Make sure, you have installed the latest [Go][1] version and set the Go environment variables: 
     - $GOPATH
-    - $PATH=$PATH:$GOPATH/bin
+    - $PATH=$PATH:$GOPATH/bin:/usr/local/go/bin
 
     If this is the first time you use go, you might want to add them to your bash profile (```$HOME/.profile```) so that the variables get set automatically. For example:
 
     ```bash
 
     export GOPATH=$HOME/go
-    export PATH=$PATH:$GOPATH/bin
+    export PATH=$PATH:$GOPATH/bin:/usr/local/go/bin
 
     ```
 
@@ -17,7 +17,7 @@
 
     ```bash
 
-    $ sudo apt-get install -y autoconf automake libtool build-essential pkg-config
+    $ sudo apt-get install -y git autoconf automake libtool build-essential pkg-config
     $ sudo apt-get install -y libsamplerate0 libsamplerate0-dev libopusfile-dev libopus-dev libportaudio2 portaudio19-dev
 
     ```
