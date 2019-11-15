@@ -1,6 +1,6 @@
-# Build instructions for Ubuntu >= 14.04
+# Build instructions for Ubuntu >= 18.04 LTS
 
-1. Make sure, you have installed the latest [Go][1] version and set the Go environment variables: 
+1. Make sure, you have installed the latest [Go][1] version (>= 1.13) and set the Go environment variables: 
     - $GOPATH
     - $PATH=$PATH:$GOPATH/bin:/usr/local/go/bin
 
@@ -17,8 +17,8 @@
 
     ```bash
 
-    $ sudo apt-get install -y git autoconf automake libtool build-essential pkg-config
-    $ sudo apt-get install -y libsamplerate0 libsamplerate0-dev libopusfile-dev libopus-dev libportaudio2 portaudio19-dev
+    $ sudo apt install -y git autoconf automake libtool build-essential pkg-config
+    $ sudo apt install -y libsamplerate0 libsamplerate0-dev libopusfile-dev libopus-dev libportaudio2 portaudio19-dev
 
     ```
 
