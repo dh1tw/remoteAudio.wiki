@@ -7,17 +7,17 @@ let's assume you run the nats-server on your local machine
 
 `$ nats-server`
 
-2. Start an audio server
+2. Start a remoteAudio server
 
 `$ ./remoteAudio server nats -u=localhost -Y=TS480`
 
-3. Start another audio server (not strictly necessary)
+3. Start another remoteAudio server (not strictly necessary)
 
 `$ ./remoteAudio server nats -u=localhost -Y=FT950`
 
-4. Start an audio client
+4. Start a remoteAudio client
 
-`$ ./remoteAudio client nats -u=localhost -U=MyCall`
+`$ ./remoteAudio client nats -u=localhost -U=MyNatsUserName`
 
 ## Get a list of all available audio servers
 
