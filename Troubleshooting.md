@@ -8,28 +8,30 @@ If too many Outputunderflows or InputOverflows happen there are a few measure yo
 
 ### Increase Audio device buffers (latency)
 
-remoteAudio allows to specify the buffers (latency) for input and output devices (in milliseconds). Try to make the buffers  as low as possible. In case of Underflows / Overflows increase the buffer size. On Linux and MacOS 5ms are typically sufficient for build-in / external USB sound cards, even on small embedded devices. On Windows the latency might has to be set higher (25-30ms).
+remoteAudio allows you to specify the buffers (latency) for input and output devices (in milliseconds). Try to make the buffers as low as possible. In the case of Underflows / Overflows increase the buffer size. On Linux and MacOS 5ms are typically sufficient for build-in / external USB sound cards, even on small embedded devices. On Windows the latency might has to be set higher (25-30ms). Changing the hostAPI might also help. On Windows the MME hostAPI is known to cause a lot of latency while the more modern WSAPI has a much lower latency.
 
 You can set the sound card's input / output buffers (latency) either through the command line 
 
 ```bash
-$ remoteAudio client mqtt --input-device-latency 10ms --output-device-latency 10ms
+$ remoteAudio client nats --input-device-latency 10ms --output-device-latency 10ms
 ```
 
 or in the sections ```[input_device]``` and ```[output_device]``` of the config file (typically located at ```$HOME/.remoteAudio.toml```)
 
 ```
 [input_device]
-device_name = "default"
-samplingrate = 48000
+device-name = "default"
+samplerate = 48000
 latency = "5ms"
-channels = "stereo"
+channels = 2
+hostapi = "default"
 
 [output_device]
-device_name = "default"
-samplingrate = 48000
+device-name = "default"
+samplerate = 48000
 latency = "5ms"
-channels = "stereo"
+channels = 2
+hostapi = "default"
 ```
 
 ### Change CPU Governor profile
@@ -44,7 +46,7 @@ On most systems this should be installed by default. You can then edit the CPU p
     $ sudo vim /etc/default/cpufrequtils
 ```
 
-and increase either ```MIN_SPEED``` or changing the ```GOVENOR``` profile from ```interactive``` to ```performance```. Another option might be to disable the CPU Governor completely.
+and increase either `MIN_SPEED` or changing the ```GOVENOR``` profile from ```interactive``` to ```performance```. Another option might be to disable the CPU Governor completely.
 
 After modifying the settings, you have to restart the service:
 
