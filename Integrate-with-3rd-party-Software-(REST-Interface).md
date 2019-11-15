@@ -1,11 +1,11 @@
-The remoteAudio client provides a REST interface which can be used by third party applications to control remoteAudio. This page provides information about the associated REST endpoints and the JSON messages. As an example we will use [httpie](https://httpie.org/) and/or [CURL](https://en.wikipedia.org/wiki/CURL) to make the HTTP REST calls from the command line. For integrating remoteAudio with your application you would make these HTTP calls with an HTTP library provided by your programing language.
+The remoteAudio client provides a REST interface which can be used by third-party applications to control remoteAudio. This page provides information about the associated REST endpoints and the JSON messages. As an example, we will use [httpie](https://httpie.org/) and/or [CURL](https://en.wikipedia.org/wiki/CURL) to make the HTTP REST calls from the command line. For integrating remoteAudio with your application you would make these HTTP calls with an HTTP library provided by your programing language.
 
-## Prerequesits
+## Prerequisites
 1. NATS broker needs to be up & running
 
-let's assume you run the gnatsd on your local machine
+let's assume you run the nats-server on your local machine
 
-`$ gnatsd`
+`$ nats-server`
 
 2. Start an audio server
 
@@ -220,5 +220,32 @@ Date: Sun, 17 Mar 2019 01:24:22 GMT
 
 {
     "on": true
+}
+```
+
+## Control the Voice activation (VOX) for your outgoing audio stream
+
+**Endpoint:** `/api/v1.0/tx/vox`
+
+**Method:** GET, PUT
+
+enable the VOX and raise the threshold level to 0.2:
+
+$ http PUT localhost:9090/api/v1.0/tx/vox vox_enabled:=true vox_threshold:="0.2"
+
+and check: 
+```
+$ http localhost:9090/api/v1.0/tx/vox
+
+HTTP/1.1 200 OK
+Content-Length: 86
+Content-Type: application/json; charset=UTF-8
+Date: Fri, 15 Nov 2019 02:07:56 GMT
+
+{
+    "vox_active": false,
+    "vox_enabled": true,
+    "vox_holdtime": 500000000,
+    "vox_threshold": 0.2
 }
 ```
