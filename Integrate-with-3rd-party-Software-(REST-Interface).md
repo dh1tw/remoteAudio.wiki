@@ -231,9 +231,16 @@ Date: Sun, 17 Mar 2019 01:24:22 GMT
 
 enable the VOX and raise the threshold level to 0.2:
 
+```
 $ http PUT localhost:9090/api/v1.0/tx/vox vox_enabled:=true vox_threshold:="0.2"
+HTTP/1.1 200 OK
+Content-Length: 0
+Content-Type: application/json; charset=UTF-8
+Date: Fri, 15 Nov 2019 01:42:06 GMT
+```
 
 and check: 
+
 ```
 $ http localhost:9090/api/v1.0/tx/vox
 
