@@ -119,7 +119,7 @@ $ sudo reboot
 When using external USB sound cards, Alsa might throw some warnings at the startup of remoteAudio:
 
 ```bash
-tobias@orangepizero:~$ ./remoteAudio server mqtt
+tobias@orangepizero:~$ ./remoteAudio server nats
 Using config file: /home/tobias/.remoteAudio.toml
 ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.front
 ALSA lib pcm.c:2266:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.rear
