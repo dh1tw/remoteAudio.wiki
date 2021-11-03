@@ -1,17 +1,15 @@
-# Build instructions for MacOS Sierra
+# Build instructions for MacOS
 
-1. Make sure, you have installed the latest [Go][1] version and set the Go environment variables: 
-    - $GOPATH
-    - $PATH=$PATH:$GOPATH/bin
+1. Make sure, you have installed a recent [Go][1] version (>= 1.16). Although not strictly necessary anymore, it is still recommended to set the $GOPATH environment variable and add $GOPATH/bin to your $PATH environment path variable.  
 
-    If this is the first time you use go, you might want to add them to your bash profile (```$HOME/.profile```) so that the variables get set automatically. For example:
+If this is the first time you use go, you might want to append them to your bash profile (```$HOME/.profile```) so that the variables are set automatically. For example:
 
-    ```bash
+```bash
 
-    export GOPATH=$HOME/go
-    export PATH=$PATH:$GOPATH/bin
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin
 
-    ```
+```
 
 2. Install [homebrew][2] packages:
 
@@ -22,11 +20,11 @@
 
     ```
 
-3. Download this repository
+3. Clone this repository including the submodules
 
     ```bash
 
-    $ go get -d github.com/dh1tw/remoteAudio
+    $ git clone --recurse-submodules https://github.com/dh1tw/remoteAudio.git
 
     ```
 
@@ -34,11 +32,11 @@
 
     ```bash
 
-    $ cd $GOPATH/src/github.com/dh1tw/remoteAudio
+    $ cd remoteAudio
 
     ```
 
-4. Download and install go dependencies
+5. Download and install go dependencies
 
     ```bash
 
@@ -54,7 +52,7 @@
 
     ```
 
-7. Install remoteAudio on your Systems
+7. Optional: Install remoteAudio on your Systems
 
     ```bash
 
