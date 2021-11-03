@@ -36,7 +36,7 @@ export PATH=$PATH:$GOPATH/bin
 
     ```
 
-4. Download and install go dependencies
+5. Download and install go dependencies
 
     ```bash
 
