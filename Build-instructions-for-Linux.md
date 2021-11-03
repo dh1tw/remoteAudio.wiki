@@ -1,17 +1,15 @@
-# Build instructions for Ubuntu >= 18.04 LTS
+# Build instructions for Ubuntu >= 20.04 LTS
 
-1. Make sure, you have installed the latest [Go][1] version (>= 1.13) and set the Go environment variables: 
-    - $GOPATH
-    - $PATH=$PATH:$GOPATH/bin:/usr/local/go/bin
+1. Make sure, you have installed a recent [Go][1] version (>= 1.16). Although not strictly necessary anymore, it is still recommended to set the $GOPATH environment variable and add $GOPATH/bin to your $PATH environment path variable.  
 
-    If this is the first time you use go, you might want to add them to your bash profile (```$HOME/.profile```) so that the variables get set automatically. For example:
+If this is the first time you use go, you might want to append them to your bash profile (```$HOME/.profile```) so that the variables are set automatically. For example:
 
-    ```bash
+```bash
 
-    export GOPATH=$HOME/go
-    export PATH=$PATH:$GOPATH/bin:/usr/local/go/bin
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin
 
-    ```
+```
 
 2. Install apt packages:
 
@@ -22,11 +20,11 @@
 
     ```
 
-3. Download this repository
+3. Clone this repository including the submodules
 
     ```bash
 
-    $ go get -d github.com/dh1tw/remoteAudio
+    $ git clone --recurse-submodules https://github.com/dh1tw/remoteAudio.git
 
     ```
 
@@ -34,7 +32,7 @@
 
     ```bash
 
-    $ cd $GOPATH/src/github.com/dh1tw/remoteAudio
+    $ cd remoteAudio
 
     ```
 
@@ -46,17 +44,6 @@
 
     ```
 
-5. Install the latest [Protocol buffers compiler][2] (>=3.0)
-
-    The installation & compilation of the protobuf compiler might take some time, depending on the available CPU power.
-
-    ```bash
-
-    $ ./ci/install-protobuf.sh
-    $ source $HOME/protobuf/bin/protobufrc
-
-    ```
-
 6. Build remoteAudio
 
     ```bash
@@ -65,7 +52,7 @@
 
     ```
 
-7. Install remoteAudio on your Systems
+7. Optional: Install remoteAudio on your Systems
 
     ```bash
 
