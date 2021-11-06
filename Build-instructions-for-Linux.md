@@ -15,7 +15,7 @@ export PATH=$PATH:$GOPATH/bin
 
     ```bash
 
-    $ sudo apt install -y git autoconf automake libtool build-essential pkg-config
+    $ sudo apt install -y git autoconf automake libtool build-essential pkg-config protobuf-compiler
     $ sudo apt install -y libsamplerate0 libsamplerate0-dev libopusfile-dev libopus-dev libportaudio2 portaudio19-dev
 
     ```
